@@ -1,6 +1,6 @@
 [package]
 name = "_rheaps"
-version = "0.16.0"
+version = "0.17.0"
 edition = "2024"
 rust-version = "1.88"
 description = "PyO3 native extension backing the rheaps Python package (see pyproject.toml)"
@@ -15,7 +15,7 @@ crate-type = ["cdylib"]
 [dependencies]
 pyo3 = { version = "0.29", features = ["extension-module", "num-bigint", "multiple-pymethods"] }
 num-bigint = "0.4"
-rheaps = "0.16.0"
+rheaps = "0.17.0"
 
 [profile.release]
 lto = true

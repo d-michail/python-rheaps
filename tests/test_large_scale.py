@@ -11,6 +11,7 @@ that's the point.
 """
 
 import random
+import threading
 
 import pytest
 
@@ -399,3 +400,29 @@ def test_soft_heap_meld_drains_every_inserted_key(error_rate):
     assert len(large) == 0
 
     assert sorted(drain(small)) == list(range(SOFT_STRESS_SIZE))
+
+
+def test_skew_heap_linear_right_spine_does_not_overflow_the_stack():
+    # Before rheaps 0.17.0 SkewHeap merged recursively, so a right spine of
+    # linear length crashed the interpreter. A small thread stack makes that
+    # reproducible without needing millions of entries.
+    n = 100_000
+    popped = []
+
+    def run():
+        heap = rheaps.SkewHeap(key_type=int)
+        for i in range(n):
+            heap.insert(n - i, None)
+            heap.insert(n + 1 + i, None)
+        heap.insert(2 * n + 1, None)
+        popped.extend(key for key, _ in drain(heap))
+
+    previous = threading.stack_size(512 * 1024)
+    try:
+        thread = threading.Thread(target=run)
+        thread.start()
+    finally:
+        threading.stack_size(previous)
+    thread.join()
+
+    assert popped == list(range(1, 2 * n + 2))

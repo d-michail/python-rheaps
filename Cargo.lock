@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "_rheaps"
-version = "0.16.0"
+version = "0.17.0"
 dependencies = [
  "num-bigint",
  "pyo3",
@@ -158,9 +158,9 @@ dependencies = [
 
 [[package]]
 name = "rheaps"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eb6fe678b622865c1fd1248398b6f472fe1cad1d48e0fbbbf118cd7317341211"
+checksum = "67ea9ee720098b29a3f037d86728f6847c43f1e2edb5e6d2c82e839dbc539fa4"
 dependencies = [
  "num-bigint",
 ]
